@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Event Registration</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 2rem; max-width: 600px; margin: auto; }
+    label { display:block; margin-top: 1rem; }
+    input { width: 100%; padding: .5rem; margin-top: .25rem; box-sizing: border-box; }
+    button { margin-top: 1rem; padding: .6rem 1rem; font-size: 1rem; cursor: pointer; }
+    .success { color: green; margin-top: 1rem; }
+    .error { color: red; margin-top: .5rem; }
+  </style>
+</head>
+<body>
+  <h1>Event Registration</h1>
+
+  <form id="regForm" novalidate>
+    <label>
+      Name
+      <input id="name" name="name" type="text" required minlength="2" placeholder="Your full name" />
+    </label>
+
+    <label>
+      Email
+      <input id="email" name="email" type="email" required placeholder="you@example.com" />
+    </label>
+
+    <label>
+      Phone
+      <input id="phone" name="phone" type="tel" required pattern="\\d{10}" placeholder="10 digit phone" />
+    </label>
+
+    <button type="submit">Register</button>
+
+    <div id="msg" aria-live="polite"></div>
+  </form>
+
+  <script>
+    const form = document.getElementById('regForm');
+    const msg = document.getElementById('msg');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      msg.textContent = '';
+      msg.className = '';
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      // Basic validation
+      if (!name || name.length < 2) {
+        msg.textContent = 'Please enter a valid name (at least 2 characters).';
+        msg.className = 'error';
+        return;
+      }
+      if (!/^\S+@\S+\.\S+$/.test(email)) {
+        msg.textContent = 'Please enter a valid email.';
+        msg.className = 'error';
+        return;
+      }
+      if (!/^\d{10}$/.test(phone)) {
+        msg.textContent = 'Please enter a valid 10-digit phone number.';
+        msg.className = 'error';
+        return;
+      }
+
+      // Simulate success (in real app you'd send to a server)
+      msg.textContent = `Thanks ${name}! You've been registered with ${email} / ${phone}.`;
+      msg.className = 'success';
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
